@@ -554,6 +554,20 @@ describe('Class: NseIndia (mocked)', () => {
         await expect(anyNse.warmNsePage('/market-data')).resolves.toBeUndefined()
     })
 
+    test('getData proceeds when NSE blocks the homepage bootstrap', async () => {
+        const anyNse = nseIndia as any
+        const bootstrapError = { response: { status: 403 } }
+        jest.spyOn(axios, 'isAxiosError').mockImplementation((e) => e === bootstrapError)
+        const getSpy = jest.fn()
+            .mockRejectedValueOnce(bootstrapError)
+            .mockResolvedValueOnce({ data: { ok: true } })
+        anyNse.nseClient = { get: getSpy }
+        anyNse.nseJar = { getCookieString: jest.fn().mockResolvedValue('') }
+
+        await expect(nseIndia.getData('https://www.nseindia.com/api/marketStatus')).resolves.toEqual({ ok: true })
+        expect(getSpy).toHaveBeenCalledTimes(2)
+    })
+
     test('getData uses defaults when quote/index query params are missing', async () => {
         const anyNse = nseIndia as any
         jest.spyOn(anyNse, 'ensureNseSession').mockResolvedValue('cookie=1')

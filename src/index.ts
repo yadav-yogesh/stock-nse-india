@@ -196,6 +196,7 @@ export class NseIndia {
 
     /**
      * Bootstrap NSE session via homepage and persist all Set-Cookie values in the jar.
+     * A blocked homepage is best-effort; the requested API call determines whether access works.
      * Note: some endpoints (e.g. /api/quote-equity) may still return 403 from Akamai WAF
      * even with a valid session.
      */
@@ -207,15 +208,7 @@ export class NseIndia {
 
         if (needsRefresh) {
             this.userAgent = new UserAgent().toString()
-            await this.nseClient.get(`${this.baseUrl}/`, {
-                headers: {
-                    'User-Agent': this.userAgent,
-                    Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-                    'Accept-Language': 'en-US,en;q=0.9',
-                    'Accept-Encoding': 'gzip, deflate, br',
-                    Connection: 'keep-alive'
-                }
-            })
+            await this.warmNsePage('/')
             this.cookies = await this.nseJar.getCookieString(this.baseUrl)
             this.cookieUsedCount = 0
             this.cookieExpiry = Date.now() + (this.cookieMaxAge * 1000)

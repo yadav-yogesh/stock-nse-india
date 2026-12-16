@@ -1,0 +1,33 @@
+# Set default behavior to automatically normalize all text files to LF
+* text=auto eol=lf
+
+# Web & Python source files
+*.py text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+
+# Shell scripts & configuration files (Crucial for Linux/Docker)
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+*.env text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+
+# Prevent Git from corrupting binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+
+# Windows scripts (keep CRLF)
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

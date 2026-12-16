@@ -114,3 +114,4 @@ build/
 
 # Memory data
 memory-data.json
+sync.ffs_db
